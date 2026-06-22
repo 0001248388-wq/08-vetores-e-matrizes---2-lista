@@ -1,0 +1,37 @@
+programa
+{
+	const inteiro LINHAS = 3
+	const inteiro COLUNAS = 3
+
+	funcao inicio()
+	{
+		// Matriz de teste
+		// Colunas:  0  1  2
+		inteiro minhaMatriz[LINHAS][COLUNAS] = {
+			{1, 2, 3},  // Linha 0
+			{4, 5, 6},  // Linha 1
+			{7, 8, 9}   // Linha 2
+		}
+		
+		// Queremos somar, por exemplo, a coluna índice 2 (a terceira coluna: 3 + 6 + 9 = 18)
+		inteiro colunaDesejada = 2
+
+		escreva("Soma dos elementos da coluna ", colunaDesejada, ": ")
+		
+		// O procedimento vai calcular e exibir diretamente
+		somarColunaEspecifica(minhaMatriz, colunaDesejada)
+	}
+
+	// Função que fixa a coluna escolhida e percorre apenas as suas linhas
+	funcao somarColunaEspecifica(inteiro mat[][], inteiro coluna)
+	{
+		inteiro soma = 0
+
+		para(inteiro l = 0; l < LINHAS; l = l + 1)
+		{
+			soma = soma + mat[l][coluna]
+		}
+
+		escreva(soma, "\n")
+	}
+}

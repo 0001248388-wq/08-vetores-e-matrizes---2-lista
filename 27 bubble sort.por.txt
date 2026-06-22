@@ -1,0 +1,52 @@
+programa
+{
+	const inteiro TAMANHO = 5
+
+	funcao inicio()
+	{
+		// Vetor de teste desordenado
+		inteiro meuVetor[TAMANHO] = {5, 1, 4, 2, 8}
+
+		escreva("Vetor Original: ")
+		exibirVetor(meuVetor)
+
+		// Chamamos o procedimento que ordena o vetor
+		ordenarVetor(meuVetor)
+
+		escreva("Vetor Ordenado (Bubble Sort): ")
+		exibirVetor(meuVetor)
+	}
+
+	// Procedimento que implementa o algoritmo Bubble Sort
+	funcao ordenarVetor(inteiro vetor[])
+	{
+		inteiro auxiliar
+
+		// O laço externo controla quantas vezes vamos varrer o vetor
+		para(inteiro i = 0; i < TAMANHO - 1; i = i + 1)
+		{
+			// O laço interno faz as comparações par a par (adjacentes)
+			para(inteiro j = 0; j < TAMANHO - 1 - i; j = j + 1)
+			{
+				// Se o elemento atual for maior que o próximo, eles trocam de lugar
+				se(vetor[j] > vetor[j + 1])
+				{
+					auxiliar = vetor[j]
+					vetor[j] = vetor[j + 1]
+					vetor[j + 1] = auxiliar
+				}
+			}
+		}
+	}
+
+	// Procedimento auxiliar para exibir o vetor na tela
+	funcao exibirVetor(inteiro vetor[])
+	{
+		escreva("[ ")
+		para(inteiro i = 0; i < TAMANHO; i = i + 1)
+		{
+			escreva(vetor[i], " ")
+		}
+		escreva("]\n")
+	}
+}

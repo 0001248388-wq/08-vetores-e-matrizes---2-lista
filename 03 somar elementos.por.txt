@@ -1,0 +1,29 @@
+programa
+{
+	const inteiro TAMANHO = 5
+
+	funcao inicio()
+	{
+		// Vetor de teste: 10 + 20 + 30 + 40 + 50 = 150
+		inteiro meuVetor[TAMANHO] = {10, 20, 30, 40, 50}
+		inteiro resultadoSoma
+
+		// Chamamos a função e guardamos o retorno dela na variável 'resultadoSoma'
+		resultadoSoma = somarElementos(meuVetor)
+
+		escreva("A soma de todos os elementos do vetor é: ", resultadoSoma, "\n")
+	}
+
+	// Função que calcula a soma e retorna um valor do tipo inteiro
+	funcao inteiro somarElementos(inteiro vet[])
+	{
+		inteiro somaTotal = 0
+
+		para(inteiro i = 0; i < TAMANHO; i = i + 1)
+		{
+			somaTotal = somaTotal + vet[i]
+		}
+
+		retorne somaTotal
+	}
+}

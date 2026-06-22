@@ -1,0 +1,39 @@
+programa
+{
+	const inteiro LINHAS = 3
+	const inteiro COLUNAS = 3
+
+	funcao inicio()
+	{
+		// Matriz de teste: o maior número aqui é o 55
+		inteiro minhaMatriz[LINHAS][COLUNAS] = {
+			{12, 5, 27},
+			{43, 55, 19},
+			{8, 31, 14}
+		}
+		inteiro maiorValor
+
+		maiorValor = encontrarMaiorMatriz(minhaMatriz)
+
+		escreva("O maior valor presente na matriz e: ", maiorValor, "\n")
+	}
+
+	// Função que assume o primeiro elemento como o maior e varre o restante comparando
+	funcao inteiro encontrarMaiorMatriz(inteiro mat[][])
+	{
+		inteiro maior = mat[0][0]
+
+		para(inteiro l = 0; l < LINHAS; l = l + 1)
+		{
+			para(inteiro c = 0; c < COLUNAS; c = c + 1)
+			{
+				se(mat[l][c] > maior)
+				{
+					maior = mat[l][c]
+				}
+			}
+		}
+
+		retorne maior
+	}
+}

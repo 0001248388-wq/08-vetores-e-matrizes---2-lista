@@ -1,0 +1,67 @@
+programa
+{
+	const inteiro TAMANHO = 5
+
+	funcao inicio()
+	{
+		// Matriz 5x5 preenchida com letras
+		// Note que a palavra "SENAI" está escondida na linha índice 2 (horizontal)
+		// E também na coluna índice 1 (vertical) de cima para baixo
+		cadeia sopaLetras[TAMANHO][TAMANHO] = {
+			{"X", "S", "A", "B", "C"},
+			{"O", "E", "R", "T", "Y"},
+			{"S", "E", "N", "A", "I"},
+			{"P", "A", "F", "G", "H"},
+			{"Q", "I", "J", "K", "L"}
+		}
+		
+		cadeia palavraAlvo = "SENAI"
+
+		se(buscarPalavra(sopaLetras, palavraAlvo) == verdadeiro)
+		{
+			escreva("Palavra '", palavraAlvo, "' ENCONTRADA na sopa de letras!\n")
+		}
+		senao
+		{
+			escreva("Palavra '", palavraAlvo, "' NAO foi encontrada.\n")
+		}
+	}
+
+	// Função que gerencia as buscas horizontal e vertical
+	funcao logico buscarPalavra(cadeia matriz[][], cadeia palavra)
+	{
+		// 1. BUSCA HORIZONTAL (Linha por linha, da esquerda para a direita)
+		para(inteiro l = 0; l < TAMANHO; l = l + 1)
+		{
+			// Para cada linha, tentamos montar a palavra a partir de posições que deem o tamanho exato
+			para(inteiro c = 0; c <= TAMANHO - 5; c = c + 1)
+			{
+				cadeia palavraMontada = matriz[l][c] + matriz[l][c+1] + matriz[l][c+2] + matriz[l][c+3] + matriz[l][c+4]
+				
+				se(palavraMontada == palavra)
+				{
+					escreva("Encontrada na Horizontal (Linha ", l, ")\n")
+					retorne verdadeiro
+				}
+			}
+		}
+
+		// 2. BUSCA VERTICAL (Coluna por coluna, de cima para baixo)
+		para(inteiro c = 0; c < TAMANHO; c = c + 1)
+		{
+			// Para cada coluna, tentamos montar a palavra descendo as linhas
+			para(inteiro l = 0; l <= TAMANHO - 5; l = l + 1)
+			{
+				cadeia palavraMontada = matriz[l][c] + matriz[l+1][c] + matriz[l+2][c] + matriz[l+3][c] + matriz[l+4][c]
+				
+				se(palavraMontada == palavra)
+				{
+					escreva("Encontrada na Vertical (Coluna ", c, ")\n")
+					retorne verdadeiro
+				}
+			}
+		}
+
+		retorne falso
+	}
+}

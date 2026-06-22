@@ -1,0 +1,37 @@
+programa
+{
+	const inteiro LINHAS = 3
+	const inteiro COLUNAS = 3
+
+	funcao inicio()
+	{
+		inteiro minhaMatriz[LINHAS][COLUNAS]
+		
+		escreva("--- Carregando os Dados da Matriz ---\n")
+		carregarMatriz(minhaMatriz)
+
+		// Opcional: exibe a matriz carregada para conferência
+		escreva("\nMatriz preenchida:\n")
+		para(inteiro l = 0; l < LINHAS; l = l + 1)
+		{
+			para(inteiro c = 0; c < COLUNAS; c = c + 1)
+			{
+				escreva(minhaMatriz[l][c], "\t")
+			}
+			escreva("\n")
+		}
+	}
+
+	// Função que percorre todas as linhas e colunas lendo os valores digitados
+	funcao carregarMatriz(inteiro mat[][])
+	{
+		para(inteiro l = 0; l < LINHAS; l = l + 1)
+		{
+			para(inteiro c = 0; c < COLUNAS; c = c + 1)
+			{
+				escreva("Digite o valor para a posicao [", l, "][", c, "]: ")
+				leia(mat[l][c])
+			}
+		}
+	}
+}

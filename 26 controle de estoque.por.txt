@@ -1,0 +1,145 @@
+programa
+{
+	const inteiro TAMANHO = 5
+
+	funcao inicio()
+	{
+		// Declaração dos vetores paralelos
+		cadeia nomes[TAMANHO]
+		inteiro estoque[TAMANHO]
+		real precos[TAMANHO]
+
+		// Inicializa os vetores com valores vazios/zero para evitar lixo de memória
+		para(inteiro i = 0; i < TAMANHO; i = i + 1)
+		{
+			nomes[i] = ""
+			estoque[i] = 0
+			precos[i] = 0.0
+		}
+
+		// Inicializa o menu interativo
+		menu(nomes, estoque, precos)
+	}
+
+	// Procedimento principal do Menu
+	funcao menu(cadeia nomes[], inteiro estoque[], real precos[])
+	{
+		inteiro opcao = 0
+
+		enquanto(opcao != 4)
+		{
+			escreva("\n=== SISTEMA DE CONTROLE DE ESTOQUE ===\n")
+			escreva("1. Carregar Estoque (5 Produtos)\n")
+			escreva("2. Consultar Produto por Nome\n")
+			escreva("3. Relatorio do Produto Mais Caro\n")
+			escreva("4. Sair\n")
+			escreva("Escolha uma opcao: ")
+			leia(opcao)
+			escreva("\n")
+
+			se(opcao == 1)
+			{
+				carregarEstoque(nomes, estoque, precos)
+			}
+			senao se(opcao == 2)
+			{
+				consultarProduto(nomes, estoque, precos)
+			}
+			senao se(opcao == 3)
+			{
+				relatorioMaisCaro(nomes, estoque, precos)
+			}
+			senao se(opcao == 4)
+			{
+				escreva("Saindo do sistema...\n")
+			}
+			senao
+			{
+				escreva("Opcao invalida! Tente novamente.\n")
+			}
+		}
+	}
+
+	// 1. Procedimento para carregar os dados dos 5 produtos
+	funcao carregarEstoque(cadeia nomes[], inteiro estoque[], real precos[])
+	{
+		escreva("--- Cadastrando os 5 Produtos ---\n")
+		para(inteiro i = 0; i < TAMANHO; i = i + 1)
+		{
+			escreva("Nome do produto ", i + 1, ": ")
+			leia(nomes[i])
+			escreva("Quantidade em estoque: ")
+			leia(estoque[i])
+			escreva("Preco unitario: ")
+			leia(precos[i])
+			escreva("-------------------------\n")
+		}
+		escreva("Estoque carregado com sucesso!\n")
+	}
+
+	// 2. Procedimento para consultar um produto por nome
+	funcao consultarProduto(cadeia nomes[], inteiro estoque[], real precos[])
+	{
+		cadeia nomeProcurado
+		logico encontrado = falso
+
+		escreva("Digite o nome do produto para buscar: ")
+		leia(nomeProcurado)
+
+		para(inteiro i = 0; i < TAMANHO; i = i + 1)
+		{
+			se(nomes[i] == nomeProcurado)
+			{
+				escreva("\n--- Produto Encontrado ---\n")
+				escreva("Nome: ", nomes[i], "\n")
+				escreva("Estoque: ", estoque[i], " unidades\n")
+				escreva("Preco: R$ ", precos[i], "\n")
+				encontrado = verdadeiro
+			}
+		}
+
+		se(encontrado == falso)
+		{
+			escreva("Produto '", nomeProcurado, "' nao cadastrado ou nao encontrado.\n")
+		}
+	}
+
+	// 3. Procedimento de relatório que consome a função de busca do maior preço
+	funcao relatorioMaisCaro(cadeia nomes[], inteiro estoque[], real precos[])
+	{
+		inteiro indiceMaisCaro
+
+		indiceMaisCaro = obterIndiceMaisCaro(precos)
+
+		// Se o nome estiver vazio, significa que o estoque ainda não foi carregado
+		se(nomes[indiceMaisCaro] == "")
+		{
+			escreva("Nenhum produto cadastrado no estoque ainda.\n")
+		}
+		senao
+		{
+			escreva("--- Produto Mais Caro do Estoque ---\n")
+			escreva("Nome: ", nomes[indiceMaisCaro], "\n")
+			escreva("Preco: R$ ", precos[indiceMaisCaro], "\n")
+			escreva("Estoque Atual: ", estoque[indiceMaisCaro], " unidades\n")
+		}
+	}
+
+	// Função auxiliar que retorna APENAS o índice do produto mais caro
+	funcao inteiro obterIndiceMaisCaro(real precos[])
+	{
+		inteiro indiceMaior = 0
+		real maiorPreco = precos[0]
+
+		para(inteiro i = 1; i < TAMANHO; i = i + 1)
+		{
+			se(precos[i] > maiorPreco)
+			{
+				maiorPreco = precos[i]
+				indiceMaior = i
+			}
+		}
+
+		retorne indiceMaior
+	}
+}

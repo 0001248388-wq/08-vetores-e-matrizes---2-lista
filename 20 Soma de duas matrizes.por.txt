@@ -1,0 +1,51 @@
+programa
+{
+	const inteiro LINHAS = 3
+	const inteiro COLUNAS = 3
+
+	funcao inicio()
+	{
+		// Matriz A de teste
+		inteiro matrizA[LINHAS][COLUNAS] = {
+			{1, 1, 1},
+			{2, 2, 2},
+			{3, 3, 3}
+		}
+
+		// Matriz B de teste
+		inteiro matrizB[LINHAS][COLUNAS] = {
+			{9, 8, 7},
+			{6, 5, 4},
+			{3, 2, 1}
+		}
+
+		// Matriz R que guardará o resultado da soma
+		inteiro matrizR[LINHAS][COLUNAS]
+
+		// Chamamos o procedimento para somar A e B e salvar em R
+		somarMatrizes(matrizA, matrizB, matrizR)
+
+		// Exibindo a matriz resultante R
+		escreva("--- Matriz Resultado (R) ---\n")
+		para(inteiro l = 0; l < LINHAS; l = l + 1)
+		{
+			para(inteiro c = 0; c < COLUNAS; c = c + 1)
+			{
+				escreva(matrizR[l][c], "\t")
+			}
+			escreva("\n")
+		}
+	}
+
+	// Procedimento que soma os elementos correspondentes e joga na matriz de resultado
+	funcao somarMatrizes(inteiro matA[][], inteiro matB[][], inteiro matR[][])
+	{
+		para(inteiro l = 0; l < LINHAS; l = l + 1)
+		{
+			para(inteiro c = 0; c < COLUNAS; c = c + 1)
+			{
+				matR[l][c] = matA[l][c] + matB[l][c]
+			}
+		}
+	}
+}

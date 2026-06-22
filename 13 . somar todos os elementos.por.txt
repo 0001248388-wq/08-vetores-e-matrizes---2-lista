@@ -1,0 +1,36 @@
+programa
+{
+	const inteiro LINHAS = 3
+	const inteiro COLUNAS = 3
+
+	funcao inicio()
+	{
+		// Matriz de teste: a soma de 1 a 9 resulta em 45
+		inteiro minhaMatriz[LINHAS][COLUNAS] = {
+			{1, 2, 3},
+			{4, 5, 6},
+			{7, 8, 9}
+		}
+		inteiro resultadoSoma
+
+		resultadoSoma = somarTodosElementos(minhaMatriz)
+
+		escreva("A soma de todos os elementos da matriz e: ", resultadoSoma, "\n")
+	}
+
+	// Função que acumula o valor de cada célula da matriz e retorna o total
+	funcao inteiro somarTodosElementos(inteiro mat[][])
+	{
+		inteiro somaTotal = 0
+
+		para(inteiro l = 0; l < LINHAS; l = l + 1)
+		{
+			para(inteiro c = 0; c < COLUNAS; c = c + 1)
+			{
+				somaTotal = somaTotal + mat[l][c]
+			}
+		}
+
+		retorne somaTotal
+	}
+}

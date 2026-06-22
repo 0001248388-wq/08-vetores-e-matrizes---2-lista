@@ -1,0 +1,46 @@
+programa
+{
+	// Definimos as dimensões da matriz original A
+	const inteiro LINHAS_A = 3
+	const inteiro COLUNAS_A = 4
+
+	funcao inicio()
+	{
+		// Matriz A (3 linhas por 4 colunas)
+		inteiro matrizA[LINHAS_A][COLUNAS_A] = {
+			{1, 2, 3, 4},
+			{5, 6, 7, 8},
+			{9, 0, 1, 2}
+		}
+
+		// Matriz B deve ter as dimensões invertidas (4 linhas por 3 colunas)
+		inteiro matrizB[COLUNAS_A][LINHAS_A]
+
+		// Transpõe a matriz A jogando o resultado em B
+		transporMatriz(matrizA, matrizB)
+
+		// Exibindo a Matriz Transposta B
+		escreva("--- Matriz Transposta B (4x3) ---\n")
+		para(inteiro l = 0; l < COLUNAS_A; l = l + 1)
+		{
+			para(inteiro c = 0; c < LINHAS_A; c = c + 1)
+			{
+				escreva(matrizB[l][c], "\t")
+			}
+			escreva("\n")
+		}
+	}
+
+	// Procedimento que inverte as linhas por colunas
+	funcao transporMatriz(inteiro matA[][], inteiro matB[][])
+	{
+		para(inteiro l = 0; l < LINHAS_A; l = l + 1)
+		{
+			para(inteiro c = 0; c < COLUNAS_A; c = c + 1)
+			{
+				// A linha de A vira coluna em B, e a coluna de A vira linha em B
+				matB[c][l] = matA[l][c]
+			}
+		}
+	}
+}

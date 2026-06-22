@@ -1,0 +1,40 @@
+programa
+{
+	const inteiro LINHAS = 3
+	const inteiro COLUNAS = 3
+
+	funcao inicio()
+	{
+		// Matriz de teste: a diagonal secundária contém 3, 5 e 7 (soma = 15)
+		inteiro minhaMatriz[LINHAS][COLUNAS] = {
+			{1, 2, 3},
+			{4, 5, 6},
+			{7, 8, 9}
+		}
+		inteiro somaSecundaria
+
+		somaSecundaria = somarDiagonalSecundaria(minhaMatriz)
+
+		escreva("A soma dos elementos da diagonal secundaria e: ", somaSecundaria, "\n")
+	}
+
+	// Função que soma os elementos da diagonal secundária
+	funcao inteiro somarDiagonalSecundaria(inteiro mat[][])
+	{
+		inteiro soma = 0
+
+		para(inteiro l = 0; l < LINHAS; l = l + 1)
+		{
+			para(inteiro c = 0; c < COLUNAS; c = c + 1)
+			{
+				// Em uma matriz quadrada 3x3, a soma dos índices da diagonal secundária é sempre igual a 2 (LINHAS - 1)
+				se(l + c == LINHAS - 1)
+				{
+					soma = soma + mat[l][c]
+				}
+			}
+		}
+
+		retorne soma
+	}
+}

@@ -1,0 +1,39 @@
+programa
+{
+	const inteiro TAMANHO = 5
+
+	funcao inicio()
+	{
+		// Vetor de teste: {1, 2, 3, 2, 1} é um palíndromo
+		inteiro meuVetor[TAMANHO] = {1, 2, 3, 2, 1}
+		logico resultado
+
+		resultado = verificarPalindromo(meuVetor)
+
+		se (resultado == verdadeiro)
+		{
+			escreva("O vetor E um palindromo.\n")
+		}
+		senao
+		{
+			escreva("O vetor NAO e um palindromo.\n")
+		}
+	}
+
+	// Função que compara as pontas do vetor indo em direção ao centro
+	funcao logico verificarPalindromo(inteiro vet[])
+	{
+		// Comparamos a posição i com a sua correspondente no fim do vetor
+		para(inteiro i = 0; i < TAMANHO / 2; i = i + 1)
+		{
+			se(vet[i] != vet[TAMANHO - 1 - i])
+			{
+				// Se encontrar qualquer diferença, já não é palíndromo
+				retorne falso
+			}
+		}
+
+		// Se o laço terminar sem encontrar diferenças, é palíndromo
+		retorne verdadeiro
+	}
+}

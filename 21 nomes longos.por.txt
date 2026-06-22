@@ -1,0 +1,36 @@
+programa
+{
+	// Importamos a biblioteca Texto para poder contar os caracteres de cada palavra
+	inclua biblioteca Texto --> txt
+
+	const inteiro TAMANHO = 4
+
+	funcao inicio()
+	{
+		// Vetor de teste preenchido com nomes (cadeia)
+		cadeia listaNomes[TAMANHO] = {"Ana", "Carlos", "Mariana", "Rui"}
+		cadeia nomeMaisLongo
+
+		// Chamamos a função e salvamos o resultado
+		nomeMaisLongo = encontrarNomeLongo(listaNomes)
+
+		escreva("O nome mais longo da lista e: ", nomeMaisLongo, "\n")
+	}
+
+	// Função que analisa o comprimento de cada cadeia e retorna a maior
+	funcao cadeia encontrarNomeLongo(cadeia vet[])
+	{
+		cadeia maiorNome = vet[0]
+
+		para(inteiro i = 1; i < TAMANHO; i = i + 1)
+		{
+			// txt.numero_caracteres descobre o tamanho do texto
+			se(txt.numero_caracteres(vet[i]) > txt.numero_caracteres(maiorNome))
+			{
+				maiorNome = vet[i]
+			}
+		}
+
+		retorne maiorNome
+	}
+}

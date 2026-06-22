@@ -1,0 +1,32 @@
+programa
+{
+	const inteiro TAMANHO = 5
+
+	funcao inicio()
+	{
+		// Vetor de teste: os pares são 2, 8 e 14 (total = 3)
+		inteiro meuVetor[TAMANHO] = {2, 7, 8, 14, 21}
+
+		escreva("Quantidade de números pares no vetor: ")
+		
+		// O próprio procedimento vai calcular e exibir o resultado
+		contarPares(meuVetor)
+	}
+
+	// Função sem tipo de retorno que conta e exibe os pares
+	funcao contarPares(inteiro vet[])
+	{
+		inteiro contador = 0
+
+		para(inteiro i = 0; i < TAMANHO; i = i + 1)
+		{
+			// Se o resto da divisão por 2 for 0, o número é par
+			se(vet[i] % 2 == 0)
+			{
+				contador = contador + 1
+			}
+		}
+
+		escreva(contador, "\n")
+	}
+}

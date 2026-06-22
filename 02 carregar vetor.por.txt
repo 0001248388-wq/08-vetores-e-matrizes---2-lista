@@ -1,0 +1,29 @@
+programa
+{
+	const inteiro TAMANHO = 5
+
+	funcao inicio()
+	{
+		inteiro meuVetor[TAMANHO]
+		
+		escreva("--- Carregando o Vetor ---\n")
+		carregarVetor(meuVetor)
+
+		// Opcional: apenas para mostrar na tela o que você digitou
+		escreva("\nOs valores digitados foram: ")
+		para(inteiro i = 0; i < TAMANHO; i = i + 1)
+		{
+			escreva(meuVetor[i], " ")
+		}
+	}
+
+	// Função que pede os números para o usuário e guarda no vetor
+	funcao carregarVetor(inteiro vet[])
+	{
+		para(inteiro i = 0; i < TAMANHO; i = i + 1)
+		{
+			escreva("Digite o número para a posição [", i, "]: ")
+			leia(vet[i])
+		}
+	}
+}

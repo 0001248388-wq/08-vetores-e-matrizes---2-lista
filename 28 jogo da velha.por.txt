@@ -1,0 +1,140 @@
+programa
+{
+	const inteiro DIMENSAO = 3
+
+	funcao inicio()
+	{
+		cadeia tabuleiro[DIMENSAO][DIMENSAO]
+		cadeia jogadorAtual = "X"
+		logico jogoAtivo = verdadeiro
+		inteiro totalJogadas = 0
+
+		// Inicializando o tabuleiro com espaços em branco
+		para(inteiro l = 0; l < DIMENSAO; l = l + 1)
+		{
+			para(inteiro c = 0; c < DIMENSAO; c = c + 1)
+			{
+				tabuleiro[l][c] = " "
+			}
+		}
+
+		// Loop principal do jogo
+		enquanto(jogoAtivo == verdadeiro)
+		{
+			exibirTabuleiro(tabuleiro)
+			fazerJogada(tabuleiro, jogadorAtual)
+			totalJogadas = totalJogadas + 1
+
+			se(checarVitoria(tabuleiro) == verdadeiro)
+			{
+				exibirTabuleiro(tabuleiro)
+				escreva("Parabens! O jogador '", jogadorAtual, "' venceu o jogo!\n")
+				jogoAtivo = falso
+			}
+			senao se(totalJogadas == 9)
+			{
+				exibirTabuleiro(tabuleiro)
+				escreva("O jogo terminou em EMPATE (Deu Velha)!\n")
+				jogoAtivo = falso
+			}
+			senao
+			{
+				// Alterna o turno do jogador
+				se(jogadorAtual == "X")
+				{
+					jogadorAtual = "O"
+				}
+				senao
+				{
+					jogadorAtual = "X"
+				}
+			}
+		}
+	}
+
+	// Procedimento que limpa a tela e renderiza o tabuleiro formatado
+	funcao exibirTabuleiro(cadeia tab[][])
+	{
+		escreva("\n    0   1   2 \n")
+		escreva("  -------------\n")
+		para(inteiro l = 0; l < DIMENSAO; l = l + 1)
+		{
+			escreva(l, " | ")
+			para(inteiro c = 0; c < DIMENSAO; c = c + 1)
+			{
+				escreva(tab[l][c], " | ")
+			}
+			escreva("\n  -------------\n")
+		}
+	}
+
+	// Procedimento que obtém a jogada do usuário e valida se a casa está disponível
+	funcao fazerJogada(cadeia tab[][], cadeia jogador)
+	{
+		inteiro lin, col
+		logico jogadaValida = falso
+
+		enquanto(jogadaValida == falso)
+		{
+			escreva("Vez do jogador [", jogador, "].\n")
+			escreva("Digite a linha (0 a 2): ")
+			leia(lin)
+			escreva("Digite a coluna (0 a 2): ")
+			leia(col)
+
+			// Validação de coordenadas dentro do limite da matriz e se a posição está vazia
+			se(lin >= 0 e lin < 3 e col >= 0 e col < 3)
+			{
+				se(tab[lin][col] == " ")
+				{
+					tab[lin][col] = jogador
+					jogadaValida = verdadeiro
+				}
+				senao
+				{
+					escreva("Erro: Essa posicao ja esta ocupada! Tente outra.\n\n")
+				}
+			}
+			senao
+			{
+				escreva("Erro: Coordenadas invalidas! Use numeros de 0 a 2.\n\n")
+			}
+		}
+	}
+
+	// Função que checa as 8 condições de vitória possíveis
+	funcao logico checarVitoria(cadeia tab[][])
+	{
+		// 1. Checar as 3 Linhas
+		para(inteiro l = 0; l < DIMENSAO; l = l + 1)
+		{
+			se(tab[l][0] != " " e tab[l][0] == tab[l][1] e tab[l][1] == tab[l][2])
+			{
+				retorne verdadeiro
+			}
+		}
+
+		// 2. Checar as 3 Colunas
+		para(inteiro c = 0; c < DIMENSAO; c = c + 1)
+		{
+			se(tab[0][c] != " " e tab[0][c] == tab[1][c] e tab[1][c] == tab[2][c])
+			{
+				retorne verdadeiro
+			}
+		}
+
+		// 3. Checar a Diagonal Principal
+		se(tab[0][0] != " " e tab[0][0] == tab[1][1] e tab[1][1] == tab[2][2])
+		{
+			retorne verdadeiro
+		}
+
+		// 4. Checar a Diagonal Secundária
+		se(tab[0][2] != " " e tab[0][2] == tab[1][1] e tab[1][1] == tab[2][0])
+		{
+			retorne verdadeiro
+		}
+
+		retorne falso
+	}
+}

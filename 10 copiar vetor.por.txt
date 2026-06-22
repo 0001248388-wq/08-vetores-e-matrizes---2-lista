@@ -1,0 +1,31 @@
+programa
+{
+	const inteiro TAMANHO = 5
+
+	funcao inicio()
+	{
+		// Vetor A populado e Vetor B inicialmente vazio
+		inteiro vetorA[TAMANHO] = {11, 22, 33, 44, 55}
+		inteiro vetorB[TAMANHO]
+
+		// Chamamos a função para fazer a cópia de A para B
+		copiarVetor(vetorA, vetorB)
+
+		// Exibindo o vetor B para provar que a cópia deu certo
+		escreva("Elementos do Vetor B (apos a copia):\n[ ")
+		para(inteiro i = 0; i < TAMANHO; i = i + 1)
+		{
+			escreva(vetorB[i], " ")
+		}
+		escreva("]\n")
+	}
+
+	// Função que recebe os dois vetores e faz a cópia posição por posição
+	funcao copiarVetor(inteiro vetA[], inteiro vetB[])
+	{
+		para(inteiro i = 0; i < TAMANHO; i = i + 1)
+		{
+			vetB[i] = vetA[i]
+		}
+	}
+}

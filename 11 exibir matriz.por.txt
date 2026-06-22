@@ -1,0 +1,35 @@
+programa
+{
+	// Definimos constantes para o tamanho da matriz (ex: 3 linhas por 3 colunas)
+	const inteiro LINHAS = 3
+	const inteiro COLUNAS = 3
+
+	funcao inicio()
+	{
+		// Criando uma matriz de teste 3x3
+		inteiro minhaMatriz[LINHAS][COLUNAS] = {
+			{1, 2, 3},
+			{4, 5, 6},
+			{7, 8, 9}
+		}
+
+		escreva("--- Exibindo a Matriz em Formato de Tabela ---\n\n")
+		
+		exibirMatriz(minhaMatriz)
+	}
+
+	// Função que recebe a matriz. Na assinatura, usamos os colchetes vazios [][]
+	funcao exibirMatriz(inteiro mat[][])
+	{
+		para(inteiro l = 0; l < LINHAS; l = l + 1)
+		{
+			para(inteiro c = 0; c < COLUNAS; c = c + 1)
+			{
+				// O '\t' serve para dar o espaçamento de tabulação entre os números
+				escreva(mat[l][c], "\t")
+			}
+			// O '\n' quebra a linha quando termina de imprimir uma linha inteira de colunas
+			escreva("\n")
+		}
+	}
+}

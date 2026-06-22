@@ -1,0 +1,61 @@
+programa
+{
+	// Dimensões das matrizes para que a multiplicação seja válida
+	// Linhas de A e Colunas de B determinam o tamanho de R (2x2)
+	const inteiro LINHAS_A = 2
+	const inteiro COLUNAS_A = 3 // Deve ser igual a LINHAS_B
+	const inteiro LINHAS_B = 3
+	const inteiro COLUNAS_B = 2
+
+	funcao inicio()
+	{
+		// Matriz A (2x3)
+		inteiro matrizA[LINHAS_A][COLUNAS_A] = {
+			{1, 2, 3},
+			{4, 5, 6}
+		}
+
+		// Matriz B (3x2)
+		inteiro matrizB[LINHAS_B][COLUNAS_B] = {
+			{7, 8},
+			{9, 1},
+			{2, 3}
+		}
+
+		// Matriz Resultado R (2x2)
+		inteiro matrizR[LINHAS_A][COLUNAS_B]
+
+		// Executa a multiplicação
+		multiplicarMatrizes(matrizA, matrizB, matrizR)
+
+		// Exibindo a matriz resultante R
+		escreva("--- Matriz Resultado R (2x2) ---\n")
+		para(inteiro l = 0; l < LINHAS_A; l = l + 1)
+		{
+			para(inteiro c = 0; c < COLUNAS_B; c = c + 1)
+			{
+				escreva(matrizR[l][c], "\t")
+			}
+			escreva("\n")
+		}
+	}
+
+	// Procedimento com os 3 laços aninhados para efetuar o cálculo de multiplicação
+	funcao multiplicarMatrizes(inteiro matA[][], inteiro matB[][], inteiro matR[][])
+	{
+		para(inteiro l = 0; l < LINHAS_A; l = l + 1)
+		{
+			para(inteiro c = 0; c < COLUNAS_B; c = c + 1)
+			{
+				// Inicializa a célula acumuladora
+				matR[l][c] = 0
+				
+				// O terceiro laço (k) percorre a linha de A e a coluna de B simultaneamente
+				para(inteiro k = 0; k < COLUNAS_A; k = k + 1)
+				{
+					matR[l][c] = matR[l][c] + (matA[l][k] * matB[k][c])
+				}
+			}
+		}
+	}
+}

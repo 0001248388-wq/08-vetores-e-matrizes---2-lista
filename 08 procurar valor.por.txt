@@ -1,0 +1,39 @@
+programa
+{
+	const inteiro TAMANHO = 5
+
+	funcao inicio()
+	{
+		inteiro meuVetor[TAMANHO] = {5, 12, 27, 43, 8}
+		inteiro numeroProcurado = 27
+		logico encontrado
+
+		// Chamamos a função passando o vetor e o número que queremos buscar
+		encontrado = procurarValor(meuVetor, numeroProcurado)
+
+		se (encontrado == verdadeiro)
+		{
+			escreva("O numero ", numeroProcurado, " FOI encontrado no vetor.\n")
+		}
+		senao
+		{
+			escreva("O numero ", numeroProcurado, " NAO foi encontrado no vetor.\n")
+		}
+	}
+
+	// Função que retorna um valor do tipo logico
+	funcao logico procurarValor(inteiro vet[], inteiro numero)
+	{
+		para(inteiro i = 0; i < TAMANHO; i = i + 1)
+		{
+			// Se encontrar o número em qualquer posição, já retorna verdadeiro
+			se(vet[i] == numero)
+			{
+				retorne verdadeiro
+			}
+		}
+
+		// Se o laço "para" terminar e não entrou no "se", significa que não existe
+		retorne falso
+	}
+}
